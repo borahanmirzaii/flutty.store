@@ -1,0 +1,15 @@
+# Flutter/Dart Gitignore
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+ios/.generated/
+android/.generated/
+*.lock
+*.js
+*.js.map
+*.js_
+*.js.deps
+*.log
+.DS_Store
