@@ -1,0 +1,15 @@
+steps:
+- name: 'ghcr.io/cirruslabs/flutter:stable'
+  args: ['flutter', 'pub', 'get']
+  dir: 'generated_app'
+- name: 'ghcr.io/cirruslabs/flutter:stable'
+  args: ['flutter', 'analyze']
+  dir: 'generated_app'
+- name: 'ghcr.io/cirruslabs/flutter:stable'
+  args: ['flutter', 'test']
+  dir: 'generated_app'
+
+artifacts:
+  objects:
+    location: 'gs://${_BUCKET_NAME}/build_logs/${_JOB_ID}/'
+    paths: ['generated_app/analysis.txt']
